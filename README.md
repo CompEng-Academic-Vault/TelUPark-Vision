@@ -34,15 +34,15 @@ TelUPark-Vision/
 ```
 
 ## Referensi
-- Repositori rujukan utama alur *parking spot detection & counter*: [computervisioneng/parking-space-counter](https://github.com/computervisioneng/parking-space-counter)[span_9](start_span)[span_9](end_span)
-- Panduan & template Tugas Besar Kecerdasan Buatan (Semester Ganjil 2026/2027)[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)
+- Repositori rujukan utama alur *parking spot detection & counter*: [computervisioneng/parking-space-counter](https://github.com/computervisioneng/parking-space-counter)
+- Panduan & template Tugas Besar Kecerdasan Buatan (Semester Ganjil 2026/2027)
 
 ## Instalasi & Menjalankan
-1. Pasang dependensi dari `requirements.txt` (sesuaikan dengan *environment* Python yang digunakan)[span_12](start_span)[span_12](end_span):
+1. Pasang dependensi dari `requirements.txt` (sesuaikan dengan *environment* Python yang digunakan):
    ```bash
    pip install -r requirements.txt
    ```
-2. Jalankan skrip di folder `src/` secara berurutan sesuai tahapan ekstraksi fitur, pelatihan & evaluasi **k-NN**, simulasi perhitungan, serta pengujian *frame*/video[span_13](start_span)[span_13](end_span)[span_14](start_span)[span_14](end_span)[span_15](start_span)[span_15](end_span).
+2. Jalankan skrip di folder `src/` secara berurutan sesuai tahapan ekstraksi fitur, pelatihan & evaluasi **k-NN**, simulasi perhitungan, serta pengujian *frame*/video.
 
 ## Tim & Kontribusi
 - **Anggota 1:** `Alya Febriana Cipta` — `101032400209`
