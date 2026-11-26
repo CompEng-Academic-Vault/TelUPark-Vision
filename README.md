@@ -1,9 +1,9 @@
 # TelUPark-Vision
 
-Sistem klasifikasi ketersediaan ruang parkir (*empty* vs. *not empty*) berbasis citra slot parkir menggunakan algoritma **k-Nearest Neighbors (k-NN)** dalam bahasa Python, disusun untuk Tugas Besar mata kuliah **Kecerdasan Buatan** (Semester Ganjil 2026/2027)[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span).
+Sistem klasifikasi ketersediaan ruang parkir (*empty* vs. *not empty*) berbasis citra slot parkir menggunakan algoritma **k-Nearest Neighbors (k-NN)** dalam bahasa Python, disusun untuk Tugas Besar mata kuliah **Kecerdasan Buatan** (Semester Ganjil 2026/2027).
 
 ## Gambaran Proyek
-Proyek ini mengadaptasi alur segmentasi area slot parkir berbasis *mask* dan *cropping* per slot dari repositori referensi, lalu menyesuaikan modul klasifikasinya ke algoritma **k-NN** dengan fokus pada ekstraksi fitur numerik, pemilihan nilai $K$ optimal, validasi/evaluasi hasil luaran, serta simulasi perhitungan jarak[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span).
+Proyek ini mengadaptasi alur segmentasi area slot parkir berbasis *mask* dan *cropping* per slot dari repositori referensi, lalu menyesuaikan modul klasifikasinya ke algoritma **k-NN** dengan fokus pada ekstraksi fitur numerik, pemilihan nilai $K$ optimal, validasi/evaluasi hasil luaran, serta simulasi perhitungan jarak.
 
 ## Struktur Repositori
 ```text
