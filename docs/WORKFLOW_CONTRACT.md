@@ -17,10 +17,10 @@ Sebelum mulai menulis kode, cukup kunci tiga standar utama berikut:
 
 | File Skrip | Penanggung Jawab | Input Utama | Output yang Dihasilkan |
 | :--- | :--- | :--- | :--- |
-| `src/extract_features.py` | **Anggota 1 (Alya)** | Dataset *crop* slot parkir (`empty` vs. `not empty`, minimal 100 sampel) di `data/raw/` | `data/processed/features.csv` (kolom fitur numerik + kolom `label`) |
-| `src/train_knn.py` | **Anggota 2 (Partner)** | `data/processed/features.csv` | • `data/processed/knn_model.pkl`<br>• `data/processed/scaler.pkl` (jika pakai *scaling*)<br>• Tabel metrik & grafik evaluasi di `outputs/` |
-| `src/simulate_manual.py` | **Anggota 2 (Partner)** | `data/processed/features.csv` (dan `scaler.pkl` jika dipakai) | `outputs/metrics/manual_simulation.txt` (rincian hitung jarak & *voting* untuk Bab II.D laporan) |
-| `src/predict_video.py` | **Anggota 1 (Alya)** | `data/processed/knn_model.pkl` (dan `scaler.pkl` jika dipakai) + *frame*/video/*mask* parkir | Gambar/video hasil deteksi status slot parkir & *counter* di `outputs/figures/` |
+| `src/extract_features.py` | **alya** | Dataset *crop* slot parkir (`empty` vs. `not empty`, minimal 100 sampel) di `data/raw/` | `data/processed/features.csv` (kolom fitur numerik + kolom `label`) |
+| `src/train_knn.py` | **dimas** | `data/processed/features.csv` | • `data/processed/knn_model.pkl`<br>• `data/processed/scaler.pkl` (jika pakai *scaling*)<br>• Tabel metrik & grafik evaluasi di `outputs/` |
+| `src/simulate_manual.py` | **dimas** | `data/processed/features.csv` (dan `scaler.pkl` jika dipakai) | `outputs/metrics/manual_simulation.txt` (rincian hitung jarak & *voting* untuk Bab II.D laporan) |
+| `src/predict_video.py` | **Alya** | `data/processed/knn_model.pkl` (dan `scaler.pkl` jika dipakai) + *frame*/video/*mask* parkir | Gambar/video hasil deteksi status slot parkir & *counter* di `outputs/figures/` |
 
 ---
 
