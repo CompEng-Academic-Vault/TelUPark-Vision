@@ -12,8 +12,9 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 FEATURE_COLS = [
@@ -43,6 +44,7 @@ def main() -> None:
     X = df[FEATURE_COLS].values
     y = df["label"].values
 
+    # 1. Split awal: X_test disimpan sebagai ujian akhir (tidak dipakai saat memilih K)
     X_train, X_test, y_train, y_test = train_test_split(
         X,
         y,
@@ -51,22 +53,28 @@ def main() -> None:
         stratify=y,
     )
 
-    # Fit scaler hanya pada X_train untuk mencegah data leakage
-    scaler = StandardScaler()
-    X_train_scaled = scaler.fit_transform(X_train)
-    X_test_scaled = scaler.transform(X_test)
-
+    # 2. 5-Fold Stratified CV di dalam X_train (scaler di-fit per fold di dalam Pipeline)
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
     k_candidates = [1, 3, 5, 7, 9, 11, 15]
-    accuracies: list[float] = []
+    cv_mean_scores: list[float] = []
+    cv_std_scores: list[float] = []
 
     for k in k_candidates:
-        model_k = KNeighborsClassifier(n_neighbors=k, metric="euclidean")
-        model_k.fit(X_train_scaled, y_train)
-        preds_k = model_k.predict(X_test_scaled)
-        accuracies.append(float(accuracy_score(y_test, preds_k)))
+        pipe = Pipeline([
+            ("scaler", StandardScaler()),
+            ("knn", KNeighborsClassifier(n_neighbors=k, metric="euclidean")),
+        ])
+        scores = cross_val_score(pipe, X_train, y_train, cv=cv, scoring="accuracy")
+        cv_mean_scores.append(float(scores.mean()))
+        cv_std_scores.append(float(scores.std()))
 
-    best_idx = int(np.argmax(accuracies))
+    best_idx = int(np.argmax(cv_mean_scores))
     best_k = k_candidates[best_idx]
+
+    # 3. Fit model final di seluruh X_train lalu evaluasi sekali pada X_test
+    final_scaler = StandardScaler()
+    X_train_scaled = final_scaler.fit_transform(X_train)
+    X_test_scaled = final_scaler.transform(X_test)
 
     best_model = KNeighborsClassifier(n_neighbors=best_k, metric="euclidean")
     best_model.fit(X_train_scaled, y_train)
@@ -77,10 +85,14 @@ def main() -> None:
     rec = recall_score(y_test, y_pred, pos_label="not empty")
     f1 = f1_score(y_test, y_pred, pos_label="not empty")
 
-    print("=== Hasil Evaluasi k-NN ===")
+    print("=== Hasil 5-Fold CV (pada X_train) ===")
+    for k, m, s in zip(k_candidates, cv_mean_scores, cv_std_scores):
+        print(f"  K={k:<2d} -> CV Accuracy: {m:.4f} (+/- {s:.4f})")
+
+    print("\n=== Hasil Evaluasi Akhir (pada X_test) ===")
     print(f"Jumlah data latih : {len(X_train)}")
     print(f"Jumlah data uji   : {len(X_test)}")
-    print(f"K terbaik         : {best_k}")
+    print(f"K terbaik (5-CV)  : {best_k}")
     print(f"Accuracy          : {acc:.4f}")
     print(f"Precision         : {prec:.4f}")
     print(f"Recall            : {rec:.4f}")
@@ -88,22 +100,20 @@ def main() -> None:
     print("Classification Report:")
     print(classification_report(y_test, y_pred, digits=4))
 
-    # Simpan model & scaler
     out_dir = Path("data/processed")
     out_dir.mkdir(parents=True, exist_ok=True)
     joblib.dump(best_model, out_dir / "knn_model.pkl")
-    joblib.dump(scaler, out_dir / "scaler.pkl")
+    joblib.dump(final_scaler, out_dir / "scaler.pkl")
 
-    # Simpan grafik evaluasi
     fig_dir = Path("outputs/figures")
     fig_dir.mkdir(parents=True, exist_ok=True)
 
     plt.figure(figsize=(7, 4))
-    plt.plot(k_candidates, accuracies, marker="o")
+    plt.errorbar(k_candidates, cv_mean_scores, yerr=cv_std_scores, marker="o", capsize=4)
     plt.xticks(k_candidates)
     plt.xlabel("Nilai K")
-    plt.ylabel("Accuracy (Test Set)")
-    plt.title("Akurasi k-NN terhadap Variasi Nilai K")
+    plt.ylabel("Mean CV Accuracy (5-Fold)")
+    plt.title("5-Fold Cross-Validation Accuracy terhadap Variasi Nilai K")
     plt.grid(True, linestyle="--", alpha=0.5)
     plt.tight_layout()
     plt.savefig(fig_dir / "knn_k_tuning.png", dpi=150)
@@ -112,7 +122,7 @@ def main() -> None:
     cm = confusion_matrix(y_test, y_pred, labels=["empty", "not empty"])
     disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=["empty", "not empty"])
     disp.plot(cmap="Blues")
-    plt.title(f"Confusion Matrix k-NN (K={best_k})")
+    plt.title(f"Confusion Matrix k-NN Test Set (K={best_k})")
     plt.tight_layout()
     plt.savefig(fig_dir / "knn_confusion_matrix.png", dpi=150)
     plt.close()
